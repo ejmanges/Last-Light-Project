@@ -1,0 +1,73 @@
+[gd_scene load_steps=12 format=3 uid="uid://ijaqw00xtaww"]
+
+[ext_resource type="PackedScene" uid="uid://ct2ovisivnwcf" path="res://scenes/Player.tscn" id="2_rarhs"]
+[ext_resource type="Script" uid="uid://bhsrma8tpy5eo" path="res://scripts/EnemySpawner.gd" id="3_jlsqs"]
+[ext_resource type="Script" uid="uid://8shjfpj3341a" path="res://scripts/DarknessSystem.gd" id="3_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://bdedut63070ve" path="res://scenes/Enemy.tscn" id="4_q8u5g"]
+[ext_resource type="Script" uid="uid://be634hvk50bjl" path="res://scripts/advancedcamera2d.gd" id="6_c01mt"]
+[ext_resource type="PackedScene" uid="uid://cvs68f5imdj1t" path="res://scenes/Camp.tscn" id="7_cvmbd"]
+[ext_resource type="PackedScene" uid="uid://bmo1fu5rqg7jt" path="res://scenes/Barricade.tscn" id="7_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://cro43qd3r81hp" path="res://scenes/HUD.tscn" id="10_bb450"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vcsgt"]
+distance = -563.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_c01mt"]
+distance = 16.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nxtc6"]
+
+[node name="Main" type="Node2D"]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Player" parent="World" groups=["player"] instance=ExtResource("2_rarhs")]
+position = Vector2(281, 715.26)
+collision_mask = 11
+bullet_scene = null
+grenade_scene = null
+
+[node name="Camp" parent="World" instance=ExtResource("7_cvmbd")]
+position = Vector2(856, 520)
+
+[node name="DarknessSystem" type="CanvasLayer" parent="."]
+script = ExtResource("3_vcsgt")
+player_path = NodePath("../World/Player")
+camp_path = NodePath("../World/Camp")
+
+[node name="HUD" parent="." instance=ExtResource("10_bb450")]
+
+[node name="SolidEnvironment" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="SolidEnvironment"]
+position = Vector2(-1, 459)
+shape = SubResource("WorldBoundaryShape2D_vcsgt")
+
+[node name="Ceiling" type="CollisionShape2D" parent="SolidEnvironment"]
+position = Vector2(1756, 690)
+rotation = -3.1415925
+shape = SubResource("WorldBoundaryShape2D_c01mt")
+
+[node name="CampWall" type="CollisionShape2D" parent="SolidEnvironment"]
+position = Vector2(63.795, 470.03)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_nxtc6")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+script = ExtResource("6_c01mt")
+player_path = NodePath("../World/Player")
+exploration_threshold = 1200.0
+return_threshold = 1000.0
+lock_y_axis = true
+
+[node name="EnemySpawner" type="Node2D" parent="Camera2D"]
+script = ExtResource("3_jlsqs")
+enemy_scene = ExtResource("4_q8u5g")
+
+[node name="Barricade" parent="." instance=ExtResource("7_nxtc6")]
+position = Vector2(564, 738)
+scale = Vector2(0.85, 0.85)
+
+[editable path="HUD"]

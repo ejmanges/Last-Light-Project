@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmo1fu5rqg7jt"]
+
+[ext_resource type="Script" uid="uid://cw76wqb22nivq" path="res://scripts/Barricade.gd" id="1_baddh"]
+[ext_resource type="Texture2D" uid="uid://cqn1rcgjpu1vl" path="res://Assets/Wood Barricade.png" id="1_mrj6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_baddh"]
+size = Vector2(150, 610)
+
+[node name="Barricade" type="StaticBody2D" groups=["barricades"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_baddh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_mrj6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 29)
+shape = SubResource("RectangleShape2D_baddh")

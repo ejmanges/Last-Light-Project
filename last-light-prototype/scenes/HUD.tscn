@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3 uid="uid://cro43qd3r81hp"]
+
+[ext_resource type="Script" uid="uid://c7soam7eqq43v" path="res://scripts/HUD.gd" id="1_qpvh6"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_qpvh6")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+
+[node name="WeaponLabel" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+
+[node name="AmmoLabel" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+
+[node name="TimePhaseRow" type="HBoxContainer" parent="MarginContainer/VBox"]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="MarginContainer/VBox/TimePhaseRow"]
+layout_mode = 2
+
+[node name="PhaseLabel" type="Label" parent="MarginContainer/VBox/TimePhaseRow"]
+layout_mode = 2
+
+[node name="StructureRow" type="HBoxContainer" parent="MarginContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="StructureLabel" type="Label" parent="MarginContainer/VBox/StructureRow"]
+layout_mode = 2
+
+[node name="LocationLabel" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2

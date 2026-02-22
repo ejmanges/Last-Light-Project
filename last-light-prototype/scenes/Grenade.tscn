@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1xpsa84c6ky3"]
+
+[ext_resource type="Script" uid="uid://b151p08badorv" path="res://scripts/Grenade.gd" id="1_824rw"]
+[ext_resource type="Texture2D" uid="uid://bh1wr8yqvled6" path="res://Assets/Grenadetemp.png" id="2_x443f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_87bes"]
+radius = 15.0
+
+[node name="Grenade" type="Node2D"]
+script = ExtResource("1_824rw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("2_x443f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_87bes")

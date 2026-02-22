@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://ct2ovisivnwcf"]
+
+[ext_resource type="Script" uid="uid://cmjnlkf6thpa7" path="res://scripts/Player.gd" id="1_3li8b"]
+[ext_resource type="PackedScene" uid="uid://c3fl71didtuyt" path="res://scenes/Bullet.tscn" id="2_mdl7e"]
+[ext_resource type="PackedScene" uid="uid://d1xpsa84c6ky3" path="res://scenes/Grenade.tscn" id="3_qu4a1"]
+[ext_resource type="Texture2D" uid="uid://o62rguwbyyyx" path="res://Assets/Survivor_0.png" id="5_qu4a1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mdl7e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdl7e"]
+size = Vector2(120, 35)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_3li8b")
+bullet_scene = ExtResource("2_mdl7e")
+grenade_scene = ExtResource("3_qu4a1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-12, 121.5)
+shape = SubResource("CircleShape2D_mdl7e")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(15, 16)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("5_qu4a1")
+
+[node name="BulletSpawn" type="Marker2D" parent="."]
+position = Vector2(117, -27)
+
+[node name="ChainSawArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChainSawArea"]
+position = Vector2(61, -17.5)
+shape = SubResource("RectangleShape2D_mdl7e")

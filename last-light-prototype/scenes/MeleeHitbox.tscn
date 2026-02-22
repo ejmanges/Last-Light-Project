@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpmpwpdh5tsc7"]
+
+[ext_resource type="Script" uid="uid://dajmtymsjs5rq" path="res://scripts/MeleeHitbox.gd" id="1_ue6sn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qextl"]
+size = Vector2(40, 24)
+
+[node name="MeleeHitbox" type="Area2D"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("1_ue6sn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_qextl")
